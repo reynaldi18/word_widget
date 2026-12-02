@@ -1,74 +1,83 @@
 # Word Widget (macOS)
 
-Kosakata bahasa Inggris dengan arti Bahasa Indonesia, langsung di desktop Mac:
-widget asli macOS, widget mengambang, dan ikon di menu bar.
+Learn English vocabulary right on your Mac desktop. Each word comes with its Indonesian
+meaning, IPA pronunciation, an English definition, and an example sentence. It runs as a
+native macOS widget, an optional floating widget, and a menu bar icon.
 
-## Pasang di Mac kamu (gratis)
+> The app's interface and the word meanings are in Indonesian (Bahasa Indonesia).
 
-Kamu build sendiri dengan Apple ID-mu, jadi **tidak perlu akun Apple Developer berbayar**.
+## Install on your Mac (free)
 
-**Yang dibutuhkan:**
-- macOS 14 (Sonoma) atau lebih baru
-- [Xcode](https://apps.apple.com/app/xcode/id497799835) dari App Store
+You build it yourself with your own Apple ID, so **no paid Apple Developer account is needed**.
+
+**Requirements:**
+- macOS 14 (Sonoma) or later
+- [Xcode](https://apps.apple.com/app/xcode/id497799835) from the App Store
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen): `brew install xcodegen`
-- Apple ID yang sudah ditambahkan di **Xcode → Settings → Accounts** (Apple ID biasa sudah cukup)
+- An Apple ID added in **Xcode → Settings → Accounts** (a regular, free Apple ID works)
 
-**Lalu jalankan:**
+**Then run:**
 
 ```bash
 ./build.sh --install
 ```
 
-Skrip ini memilih team signing kamu secara otomatis (atau menanyakannya kalau ada beberapa),
-build aplikasinya, menyalinnya ke `/Applications`, lalu menjalankannya.
+The script picks your signing team automatically (or asks if you have several), builds
+the app, copies it to `/Applications`, and launches it.
 
-Pilihan team disimpan di `.team-id` (tidak ikut ter-commit). Bisa juga diatur langsung:
+Your team choice is saved in `.team-id` (not committed). You can also set it directly:
 
 ```bash
 TEAM_ID=ABCDE12345 ./build.sh --install
 ```
 
-Kalau Xcode bilang bundle identifier sudah dipakai, ganti dengan milikmu sendiri:
+If Xcode says the bundle identifier is already taken, use your own:
 
 ```bash
-BUNDLE_ID=com.namamu.wordwidget ./build.sh --install
+BUNDLE_ID=com.yourname.wordwidget ./build.sh --install
 ```
 
-## Menambah widget
+## Adding the widget
 
-Klik kanan di desktop → **Edit Widgets…** → cari **Word Widget** → seret ke desktop
-atau Notification Center. Tersedia ukuran kecil, sedang, dan besar.
+Right-click the desktop → **Edit Widgets…** → search for **Word Widget** → drag it onto
+the desktop or into Notification Center. Small, medium, and large sizes are available.
 
-## Fitur
+## Features
 
-- Widget asli macOS: tersusun rapi dengan widget lain, dengan tombol "berikutnya" dan "hafal"
-  langsung di widget. Tombol 🔊 membuka aplikasi untuk mengucapkan kata.
-- Widget mengambang (opsional) dengan 6 tema, bisa digeser.
-- Menu bar: kartu kata lengkap, tombol ucapkan, hafal, sebelumnya/berikutnya.
-- Kata berganti otomatis (15 menit, 1 jam, 3 jam, atau harian).
-- 8 set bawaan (220 kata): Everyday, Academic, Business, Phrasal Verbs, Idioms, Tech, Travel & Daily Life, Feelings & Personality. Bisa juga membuat set sendiri dan impor massal (`kata - arti | contoh`).
+- **Native macOS widget** that lines up with your other widgets, with "next" and "learned"
+  buttons right on the widget. The 🔊 button opens the app to pronounce the word, and
+  clicking the widget opens Settings.
+- **Background colors**: 8 presets plus a custom color, shared by the native and floating widgets.
+- **Floating widget** (optional) that you can drag anywhere on the desktop.
+- **Menu bar** card with the full entry and buttons to speak, mark as learned, and go
+  back or forward. The menu bar icon can be hidden.
+- **Automatic word rotation** every 15 minutes, 1 hour, 3 hours, or daily.
+- **8 built-in sets (220 words)**: Everyday, Academic, Business, Phrasal Verbs, Idioms,
+  Tech, Travel & Daily Life, Feelings & Personality. You can also create your own sets
+  and bulk-import words (`word - meaning | example sentence`).
+- Words marked as learned stop appearing, and your progress is tracked.
 
-## Struktur
+## Project structure
 
-| Path | Isi |
+| Path | Contents |
 | --- | --- |
-| `Sources/Shared/` | Model dan `WordCore` (jadwal kata, dipakai aplikasi dan widget) |
-| `Sources/App/` | Aplikasi menu bar, widget mengambang, pengaturan |
-| `Sources/Widget/` | Ekstensi WidgetKit |
-| `Resources/words.json` | Daftar kata bawaan; tambah set baru di sini |
-| `project.yml` | Spesifikasi proyek XcodeGen |
-| `build.sh` | Build, tanda tangan, dan instalasi |
+| `Sources/Shared/` | Models, widget style, and `WordCore` (the word schedule shared by the app and widget) |
+| `Sources/App/` | Menu bar app, floating widget, and Settings |
+| `Sources/Widget/` | WidgetKit extension |
+| `Resources/words.json` | Built-in word sets; add new sets here |
+| `project.yml` | XcodeGen project spec |
+| `build.sh` | Build, sign, and install |
 
-Data bersama (kata sekarang, antrean, hafalan, set buatan sendiri) disimpan di
-`~/Library/Group Containers/<TEAM_ID>.app.wordwidget/word-widget.json`.
+Shared data (current word, upcoming queue, learned words, custom sets, widget style) is
+stored in `~/Library/Group Containers/<TEAM_ID>.app.wordwidget/word-widget.json`.
 
-## Membagikan file `.app` (bukan kode)
+## Sharing the `.app` file (instead of the source)
 
-Tanpa akun Apple Developer berbayar, aplikasi tidak bisa dinotarisasi. Di Mac orang lain
-akan muncul peringatan "developer tidak dapat diverifikasi". Mereka masih bisa membukanya
-lewat **System Settings → Privacy & Security → Open Anyway**. Membagikan kode sumber
-lalu build sendiri (seperti di atas) tidak punya masalah ini.
+Without a paid Apple Developer account the app can't be notarized, so other Macs will
+show a "developer cannot be verified" warning. People can still open it via
+**System Settings → Privacy & Security → Open Anyway**. Sharing the source code and
+building it yourself (as above) avoids this.
 
-## Lisensi
+## License
 
 [MIT](LICENSE) © 2026 Reynaldi Pamungkas
