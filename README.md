@@ -68,3 +68,7 @@ Tanpa akun Apple Developer berbayar, aplikasi tidak bisa dinotarisasi. Di Mac or
 akan muncul peringatan "developer tidak dapat diverifikasi". Mereka masih bisa membukanya
 lewat **System Settings → Privacy & Security → Open Anyway**. Membagikan kode sumber
 lalu build sendiri (seperti di atas) tidak punya masalah ini.
+
+## Lisensi
+
+[MIT](LICENSE) © 2026 Reynaldi Pamungkas
