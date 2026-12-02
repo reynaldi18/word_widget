@@ -1,5 +1,9 @@
 # Word Widget (macOS)
 
+<p align="center">
+  <img src="docs/linkedin-post.png" alt="Word Widget: English vocabulary widgets on the Mac desktop, each showing a word, its pronunciation and its Indonesian meaning in different background colors" width="600">
+</p>
+
 Learn English vocabulary right on your Mac desktop. Each word comes with its Indonesian
 meaning, IPA pronunciation, an English definition, and an example sentence. It runs as a
 native macOS widget, an optional floating widget, and a menu bar icon.
